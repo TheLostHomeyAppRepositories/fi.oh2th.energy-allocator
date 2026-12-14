@@ -5,11 +5,6 @@
 **Implementation in progress.** v1 scaffold is built and passes
 `homey app validate` at `publish` level. Not yet run on hardware.
 
-## References
-
-- **Cached SDK facts / gotchas: [docs/homey-sdk-notes.md](docs/homey-sdk-notes.md)**
-  - read this before touching compose files, the API, pairing, flow, or icons.
-
 ## App identity
 
 - id: `fi.oh2th.energy-allocator`
@@ -199,7 +194,7 @@ picker is used to choose devices; for each role the user then maps the specific
     Selection is carried from step 1 to step 2 via a closure variable in
     `driver.js` `onPair(session)` (`session.setHandler('select_source_devices', …)`
     then `session.setHandler('list_counters', …)`) - see the Pairing section of
-    `docs/homey-sdk-notes.md` for the confirmed custom-pair-view API.
+    the `homey-sdk-notes` skill for the confirmed custom-pair-view API.
   - **Repair** (`driver.js` `onRepair(session, device)`, `repair/select_devices.html`,
     `repair/select_counters.html`) reuses the same two steps to let the user
     reselect the counter(s), pre-checked with the device's current one(s), but
