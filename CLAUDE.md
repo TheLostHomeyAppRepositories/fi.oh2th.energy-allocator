@@ -7,8 +7,6 @@
 
 ## References
 
-- Homey Apps SDK guide: <https://apps.developer.homey.app/>
-- Homey Apps SDK v3 JavaScript reference: <https://apps-sdk-v3.developer.homey.app/>
 - **Cached SDK facts / gotchas: [docs/homey-sdk-notes.md](docs/homey-sdk-notes.md)**
   - read this before touching compose files, the API, pairing, flow, or icons.
 
@@ -18,12 +16,7 @@
 - SDK 3, `runtime: nodejs`, `platforms: ["local"]`, `compatibility >=13.0.0`
 - category: `energy`
 - description: "Estimate the split of grid, solar, and battery energy a device consumes."
-- Homey Compose project: edit `.homeycompose/app.json`, never the generated `app.json`.
-- `README.txt` = App Store long description: plain text only (no Markdown, no URLs,
-  no feature/Flow lists, no changelog), 1–2 short paragraphs. Localized as
-  `README.<lang>.txt`. `app.json` `description` is a separate catchy one-liner that
-  must not repeat the app name or readme text. `README.md` is not used by Homey
-  either, but is deliberately **user-facing** (not developer/architecture docs -
+- `README.md` is deliberately **user-facing** (not developer/architecture docs -
   that's this file): together with `FAQ.md`, `TODO.md`, and `KNOWN_ISSUES.md`, it
   is the source for the app's
   [community forum topic](https://community.homey.app/t/app-pro-energy-allocator/159148)'s
@@ -77,10 +70,6 @@ should be treated as a deliberate design decision, not an incidental addition.
   The user maps each role to whatever capability the chosen device exposes.
 
 ## Capability strategy
-
-Prefer **standard** Homey capabilities (and their sub-capabilities) wherever
-possible - they bring sensible defaults for icons, units, Insights and Flow
-cards. Only define custom capabilities where no standard one fits.
 
 - Energy outputs use standard `meter_power` sub-capabilities: `meter_power.total`
   (device-allocation only - the monitored counter(s)' combined total, i.e.
